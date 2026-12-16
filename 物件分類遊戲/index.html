@@ -102,7 +102,7 @@
         /* 首頁：難度選擇排版 */
         #start-screen h1 {
             font-size: 40px;
-            margin-top: 40px;
+            margin-top: 44px;
             margin-bottom: 12px;
             text-align: center;
             letter-spacing: 2px;
@@ -110,7 +110,7 @@
 
         #start-screen p {
             font-size: 26px;
-            margin-bottom: 30px;
+            margin-bottom: 28px;
             text-align: center;
         }
 
@@ -174,22 +174,38 @@
             color: #FFFFFF;
             border: 3px solid #1E6B34;
         }
-        /* 類別放置目標區（支援拖曳、點擊、食指停留及顯示類別圖片+文字） */
+
+        .game-cam-btn.off-mode {
+            background-color: #EFE6D8;
+            color: #2C221E;
+            border-color: #2C221E;
+        }
+
+        .progress-text {
+            font-size: 26px;
+            font-weight: bold;
+            background-color: #EFE6D8;
+            padding: 12px 24px;
+            border-radius: 14px;
+            border: 3px solid #2C221E;
+        }
+
+        /* 類別放置目標區（支援握拳拖曳 0.5 秒、滑鼠／觸控拖曳及點擊） */
         .category-zone {
             position: absolute;
             background-color: #EFE6D8;
             color: #2C221E;
             border: 4px solid #2C221E;
-            border-radius: 22px;
-            padding: 14px 22px;
+            border-radius: 20px;
+            padding: 12px 18px;
             min-width: 195px;
-            min-height: 155px;
+            min-height: 145px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             gap: 8px;
-            font-size: 34px;
+            font-size: 32px;
             font-weight: bold;
             text-align: center;
             box-shadow: 0 6px 15px rgba(44, 34, 30, 0.15);
@@ -199,22 +215,16 @@
             cursor: pointer;
         }
 
-        .category-zone-img {
-            width: 96px;
-            height: 96px;
+        .category-frame-img {
+            width: 132px;
+            height: 82px;
             object-fit: cover;
-            border-radius: 14px;
-            border: 3px solid #2C221E;
+            border-radius: 12px;
+            border: 2px solid #2C221E;
             background-color: #FFFFFF;
             pointer-events: none;
         }
 
-        .category-zone-label {
-            line-height: 1.2;
-            pointer-events: none;
-        }
-
-        /* 拖曳經過或配對成功時的溫和高光效果 */
         .category-zone.highlight,
         .category-zone.finger-hover {
             background-color: #D4EDDA;
@@ -230,7 +240,7 @@
             transform: scale(1.04);
         }
 
-        /* 食指停留 1 秒進度條（底部充填） */
+        /* 進度條（底部充填） */
         .dwell-progress-bar {
             position: absolute;
             bottom: 0;
@@ -238,7 +248,7 @@
             height: 12px;
             width: 0%;
             background-color: #1E7E34;
-            transition: width 0.05s linear;
+            transition: width 0.04s linear;
             pointer-events: none;
         }
 
@@ -271,12 +281,12 @@
         /* 等級2 位置：左下方、下方及右下方 */
         .pos-bottom-left {
             left: 5%;
-            bottom: 5%;
+            bottom: 4%;
         }
 
         .pos-bottom-center {
             left: 50%;
-            bottom: 5%;
+            bottom: 4%;
             transform: translateX(-50%);
         }
         .pos-bottom-center.highlight,
@@ -286,18 +296,18 @@
 
         .pos-bottom-right {
             right: 5%;
-            bottom: 5%;
+            bottom: 4%;
         }
 
         /* 等級3 位置：左上方、右上方、左下方及右下方 */
         .pos-top-left {
             left: 5%;
-            top: 115px;
+            top: 105px;
         }
 
         .pos-top-right {
             right: 5%;
-            top: 115px;
+            top: 105px;
         }
 
         /* 中央可拖曳圖片卡片容器 */
@@ -326,7 +336,7 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            transition: box-shadow 0.2s ease;
+            transition: box-shadow 0.2s ease, border-color 0.2s ease;
         }
 
         .draggable-card:active {
@@ -334,17 +344,17 @@
             box-shadow: 0 18px 36px rgba(44, 34, 30, 0.35);
         }
 
-        /* 食指停留 0.25 秒正在抓取時的預備高光 */
+        /* 手部停留在圖片上提示握拳抓取的高光 */
         .draggable-card.finger-hover {
             border-color: #1E7E34;
             box-shadow: 0 0 26px rgba(30, 126, 52, 0.5);
         }
 
-        /* 已成功用食指抓起圖片跟隨移動的視覺狀態 */
+        /* 已用握拳手勢抓住圖片跟隨移動的視覺狀態 */
         .draggable-card.finger-grabbed {
             border-color: #1E7E34;
             border-width: 7px;
-            box-shadow: 0 22px 46px rgba(30, 126, 52, 0.55);
+            box-shadow: 0 22px 46px rgba(30, 126, 52, 0.6);
             z-index: 40;
             pointer-events: none;
         }
@@ -354,12 +364,6 @@
             height: 100%;
             object-fit: cover;
             pointer-events: none;
-        }
-
-        /* 卡片底部 0.25 秒抓取進度條 */
-        .draggable-card .dwell-progress-bar {
-            height: 14px;
-            background-color: #1E7E34;
         }
 
         /* 中央彈出回饋提示文字 */
@@ -437,10 +441,10 @@
 
         /* 圖片載入失敗時的備用大字顯示 */
         .fallback-label {
-            font-size: 36px;
+            font-size: 34px;
             font-weight: bold;
             color: #2C221E;
-            padding: 20px;
+            padding: 16px;
             text-align: center;
         }
 
@@ -466,7 +470,7 @@
             border: 5px solid #2C221E;
             border-radius: 26px;
             padding: 36px 32px;
-            max-width: 620px;
+            max-width: 640px;
             width: 100%;
             box-shadow: 0 18px 45px rgba(0, 0, 0, 0.4);
             text-align: left;
@@ -484,7 +488,7 @@
             line-height: 1.6;
             margin-bottom: 28px;
             background-color: #EFE6D8;
-            padding: 20px;
+            padding: 22px;
             border-radius: 16px;
             border: 2px solid #2C221E;
         }
@@ -511,14 +515,14 @@
             font-size: 26px;
         }
 
-        /* 小型鏡像鏡頭預覽視窗（位於右上或中上不遮擋類別的位置） */
+        /* 小型鏡像鏡頭預覽視窗 */
         .camera-preview-wrapper {
             position: fixed;
             top: 96px;
             left: 50%;
             transform: translateX(-50%);
-            width: 170px;
-            height: 128px;
+            width: 180px;
+            height: 132px;
             border: 4px solid #2C221E;
             border-radius: 16px;
             overflow: hidden;
@@ -536,7 +540,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transform: scaleX(-1); /* 鏡像翻轉，方便長者自然對照左右方向 */
+            transform: scaleX(-1);
         }
 
         .camera-status-badge {
@@ -544,19 +548,19 @@
             bottom: 0;
             left: 0;
             right: 0;
-            background-color: rgba(44, 34, 30, 0.85);
+            background-color: rgba(44, 34, 30, 0.88);
             color: #FAF6F0;
             font-size: 16px;
             text-align: center;
-            padding: 2px 4px;
+            padding: 3px 4px;
             font-weight: bold;
         }
 
-        /* 虛擬食指游標（跟隨食指指尖移動，附帶停留進度外環） */
+        /* 虛擬手部游標與 0.5 秒進度外環 */
         .finger-cursor {
             position: fixed;
-            width: 68px;
-            height: 68px;
+            width: 72px;
+            height: 72px;
             transform: translate(-50%, -50%);
             pointer-events: none;
             z-index: 150;
@@ -570,18 +574,24 @@
         }
 
         .finger-cursor-dot {
-            width: 26px;
-            height: 26px;
+            width: 28px;
+            height: 28px;
             background-color: #D9381E;
             border: 4px solid #FFFFFF;
             border-radius: 50%;
             box-shadow: 0 0 14px rgba(0, 0, 0, 0.5);
             position: absolute;
+            transition: background-color 0.15s ease, transform 0.15s ease;
+        }
+
+        .finger-cursor.fist .finger-cursor-dot {
+            background-color: #1E7E34;
+            transform: scale(1.2);
         }
 
         .finger-cursor svg {
-            width: 68px;
-            height: 68px;
+            width: 72px;
+            height: 72px;
             transform: rotate(-90deg);
         }
 
@@ -600,18 +610,16 @@
             stroke-dashoffset: 176;
         }
 
-        /* 響應式微調：確保平板或較小螢幕上元件不重疊 */
         @media (max-width: 768px) {
             .category-zone {
-                min-width: 140px;
-                min-height: 120px;
-                padding: 10px 14px;
+                min-width: 145px;
+                min-height: 115px;
+                padding: 8px 10px;
                 font-size: 26px;
-                gap: 6px;
             }
-            .category-zone-img {
-                width: 68px;
-                height: 68px;
+            .category-frame-img {
+                width: 100px;
+                height: 62px;
             }
             .card-container, .draggable-card {
                 width: 195px;
@@ -622,8 +630,8 @@
             .pos-bottom-left { left: 2%; bottom: 3%; }
             .pos-bottom-right { right: 2%; bottom: 3%; }
             .pos-bottom-center { bottom: 3%; }
-            .pos-top-left { left: 2%; top: 105px; }
-            .pos-top-right { right: 2%; top: 105px; }
+            .pos-top-left { left: 2%; top: 100px; }
+            .pos-top-right { right: 2%; top: 100px; }
             .feedback-overlay {
                 font-size: 30px;
                 padding: 22px 30px;
@@ -637,60 +645,6 @@
                 padding: 8px 14px;
                 font-size: 22px;
             }
-        }
-
-        /* 首頁圖片資料夾載入區樣式 */
-        .folder-loader-box {
-            margin-top: 22px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
-            width: 100%;
-            max-width: 560px;
-        }
-
-        .folder-btn {
-            min-height: 64px;
-            padding: 12px 26px;
-            font-size: 24px;
-            background-color: #EFE6D8;
-            color: #2C221E;
-            border: 3px solid #2C221E;
-            width: 100%;
-        }
-
-        .folder-status-text {
-            font-size: 22px;
-            color: #2C221E;
-            background-color: #EFE6D8;
-            padding: 8px 18px;
-            border-radius: 12px;
-            border: 2px solid #2C221E;
-            text-align: center;
-            width: 100%;
-        }
-
-        /* 游標旁手勢狀態標籤（手掌張開 / 緊握拳頭） */
-        .cursor-gesture-tag {
-            position: absolute;
-            top: 74px;
-            left: 50%;
-            transform: translateX(-50%);
-            background-color: #2C221E;
-            color: #FAF6F0;
-            font-size: 22px;
-            font-weight: bold;
-            padding: 4px 14px;
-            border-radius: 12px;
-            border: 2px solid #FAF6F0;
-            white-space: nowrap;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
-        }
-
-        .cursor-gesture-tag.fist-active {
-            background-color: #1E6B34;
-            color: #FFFFFF;
         }
     </style>
 </head>
@@ -724,15 +678,26 @@
                 <div class="dwell-progress-bar"></div>
             </button>
         </div>
+    </div>
 
-        <!-- 本機「物件分類遊戲」資料夾匯入與狀態顯示 -->
-        <div class="folder-loader-box">
-            <input type="file" id="folder-input" webkitdirectory directory multiple accept="image/*" style="display: none;" onchange="handleFolderSelect(event)">
-            <button class="btn folder-btn" onclick="document.getElementById('folder-input').click()">
-                揀選「物件分類遊戲」圖片資料夾
-            </button>
-            <div id="folder-status-text" class="folder-status-text">
-                目前使用內建圖庫（可點上方按鈕載入自訂資料夾）
+    <!-- 畫面二：遊戲主畫面 -->
+    <div id="game-screen" class="screen">
+        <div class="top-bar">
+            <div class="top-bar-left">
+                <button class="btn back-btn" onclick="returnToMenu()">返回主頁</button>
+                <button id="game-camera-btn" class="btn game-cam-btn" onclick="handleCameraButtonClick()">用手指向</button>
+            </div>
+            <div class="progress-text" id="progress-display">第 1 / 10 題</div>
+        </div>
+
+        <!-- 類別區域容器 -->
+        <div id="categories-container"></div>
+
+        <!-- 中央圖片卡片區域 -->
+        <div class="card-container" id="card-container">
+            <div class="draggable-card" id="draggable-card">
+                <img id="item-image" src="" alt="分類物件">
+                <div class="dwell-progress-bar"></div>
             </div>
         </div>
     </div>
@@ -752,13 +717,14 @@
     <!-- 鏡頭使用與隱私說明視窗 -->
     <div id="privacy-modal" class="modal-backdrop">
         <div class="modal-box">
-            <h3>開啟「用手指向」鏡頭說明</h3>
+            <h3>「用手指向」鏡頭說明</h3>
             <p>
-                鏡頭只係用來偵測手指位置揀選物件，所有計算留喺呢部機，唔會上載畫面，亦唔會儲存任何影像。你可以隨時拒絕或關閉鏡頭。
+                鏡頭用來揀物件，可以拒絕。<br>
+                所有手部追蹤計算都留喺呢部機，唔會上載畫面，亦唔會儲存任何影像。你可以隨時拒絕或關閉鏡頭。
             </p>
             <div class="modal-actions">
                 <button class="btn modal-confirm-btn" onclick="confirmAndStartCamera()">同意並開啟鏡頭</button>
-                <button class="btn modal-cancel-btn" onclick="declineCamera()">唔使用鏡頭（改用撳掣或拖曳）</button>
+                <button class="btn modal-cancel-btn" onclick="declineCamera()">拒絕（唔開鏡頭，繼續練習）</button>
             </div>
         </div>
     </div>
@@ -766,84 +732,80 @@
     <!-- 小型鏡像鏡頭即時預覽窗 -->
     <div id="camera-preview-wrapper" class="camera-preview-wrapper">
         <video id="webcam-video" autoplay playsinline muted></video>
-        <div id="camera-status-badge" class="camera-status-badge">請舉起食指</div>
+        <div id="camera-status-badge" class="camera-status-badge">請將手放喺鏡頭前</div>
     </div>
-    <!-- 虛擬食指游標與停留進度環 -->
+
+    <!-- 虛擬手部游標與 0.5 秒進度外環 -->
     <div id="finger-cursor" class="finger-cursor">
-        <svg viewBox="0 0 68 68">
-            <circle class="ring-bg" cx="34" cy="34" r="28"></circle>
-            <circle id="cursor-ring-progress" class="ring-progress" cx="34" cy="34" r="28"></circle>
+        <svg viewBox="0 0 72 72">
+            <circle class="ring-bg" cx="36" cy="36" r="28"></circle>
+            <circle id="cursor-ring-progress" class="ring-progress" cx="36" cy="36" r="28"></circle>
         </svg>
         <div class="finger-cursor-dot"></div>
-        <div id="cursor-gesture-tag" class="cursor-gesture-tag">手掌張開</div>
     </div>
 
     <!-- 中央彈出回饋訊息 -->
     <div id="feedback-msg" class="feedback-overlay"></div>
 
-    <!-- 引入 MediaPipe Tasks Vision 進行本地端手部追蹤 -->
+    <!-- 引入 MediaPipe Tasks Vision 進行本機端手部追蹤 -->
     <script type="module">
         import { HandLandmarker, FilesetResolver } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs";
-
-        // 掛載至全域物件供下方遊戲邏輯呼叫
         window.MediaPipeVision = { HandLandmarker, FilesetResolver };
     </script>
 
     <script>
-        // 題庫資料：涵蓋水果、動物、電器、點心四大類別的清晰真實圖片
-        const ITEM_DATABASE = [
-            // 水果
-            { name: "蘋果", category: "水果", img: "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=500&q=80" },
-            { name: "香蕉", category: "水果", img: "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=500&q=80" },
-            { name: "橙", category: "水果", img: "https://images.unsplash.com/photo-1547514701-42782101795e?auto=format&fit=crop&w=500&q=80" },
-            { name: "士多啤梨", category: "水果", img: "https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&fit=crop&w=500&q=80" },
-            { name: "西瓜", category: "水果", img: "https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=500&q=80" },
-            { name: "提子", category: "水果", img: "https://images.unsplash.com/photo-1537640538966-79f369143f8f?auto=format&fit=crop&w=500&q=80" },
-
-            // 動物
-            { name: "狗", category: "動物", img: "https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=500&q=80" },
-            { name: "貓", category: "動物", img: "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=500&q=80" },
-            { name: "大象", category: "動物", img: "https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?auto=format&fit=crop&w=500&q=80" },
-            { name: "兔子", category: "動物", img: "https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&w=500&q=80" },
-            { name: "熊貓", category: "動物", img: "https://images.unsplash.com/photo-1564349683136-77e08dba1ef7?auto=format&fit=crop&w=500&q=80" },
-            { name: "馬", category: "動物", img: "https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=500&q=80" },
-
-            // 電器
-            { name: "風扇", category: "電器", img: "https://images.unsplash.com/photo-1565151443833-29bf2ba5dd8d?auto=format&fit=crop&w=500&q=80" },
-            { name: "電視機", category: "電器", img: "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=500&q=80" },
-            { name: "洗衣機", category: "電器", img: "https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=500&q=80" },
-            { name: "雪櫃", category: "電器", img: "https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?auto=format&fit=crop&w=500&q=80" },
-            { name: "電飯煲", category: "電器", img: "https://images.unsplash.com/photo-1544233726-9f1d2b27be8b?auto=format&fit=crop&w=500&q=80" },
-            { name: "風筒", category: "電器", img: "https://images.unsplash.com/photo-1522338140262-f46f5913618a?auto=format&fit=crop&w=500&q=80" },
-
-            // 點心
-            { name: "蝦餃燒賣", category: "點心", img: "https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=500&q=80" },
-            { name: "叉燒包", category: "點心", img: "https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=500&q=80" },
-            { name: "蛋撻", category: "點心", img: "https://images.unsplash.com/photo-1583338917451-face2751d8d5?auto=format&fit=crop&w=500&q=80" },
-            { name: "小籠包", category: "點心", img: "https://images.unsplash.com/photo-1496116218417-1a781b1c416c?auto=format&fit=crop&w=500&q=80" },
-            { name: "春卷", category: "點心", img: "https://images.unsplash.com/photo-1606502973842-f64bc2785fe5?auto=format&fit=crop&w=500&q=80" },
-            { name: "煎堆", category: "點心", img: "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=500&q=80" }
-        ];
-
-        const ALL_CATEGORIES = ["水果", "動物", "電器", "點心"];
-        const TOTAL_QUESTIONS = 10;
-        const GRAB_DWELL_MS = 500; // 長者在圖片上緊握拳頭 0.5 秒才算成功抓起圖案
-        const DROP_DWELL_MS = 500; // 把圖片移動到類別框內停留 0.5 秒才算完成題目
-        const MENU_DWELL_MS = 1000; // 首頁停留在等級按鈕上 1 秒揀選等級
-        const NO_HAND_TIMEOUT_MS = 12000; // 連續 12 秒認不到手則溫和退回按鈕模式
-
-        // 預設類別框圖片（若「物件分類遊戲/類別框/」內有自訂圖片會自動覆蓋）
-        const CATEGORY_IMAGES = {
-            "水果": "https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=300&q=80",
-            "動物": "https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=300&q=80",
-            "電器": "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=300&q=80",
-            "點心": "https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=300&q=80"
+        /* =====================================================================
+         * 本機素材路徑設定：
+         * 若此 HTML 檔放在「物件分類遊戲」資料夾內，以下相對路徑會自動對應：
+         * - 類別框圖片：./點心類別框.jpg、./電器類別框.jpg、./動物類別框.jpg、./水果類別框.jpg
+         * - 題目圖片：./點心/...、./電器/...、./動物/...、./水果/...
+         * 如資料夾內實際檔名不同，請於下方 ITEM_DATABASE 與 CATEGORY_FRAME_IMAGES 調整。
+         * ===================================================================== */
+        const CATEGORY_FRAME_IMAGES = {
+            "點心": "./點心類別框.jpg",
+            "電器": "./電器類別框.jpg",
+            "動物": "./動物類別框.jpg",
+            "水果": "./水果類別框.jpg"
         };
 
-        // 儲存從「物件分類遊戲」資料夾讀取的圖片
-        let customCategoryImages = {};
-        let customItemDatabase = [];
-        let isUsingCustomFolder = false;
+        const ITEM_DATABASE = [
+            // 點心（./點心/）
+            { name: "蝦餃燒賣", category: "點心", img: "./點心/蝦餃燒賣.jpg" },
+            { name: "叉燒包", category: "點心", img: "./點心/叉燒包.jpg" },
+            { name: "蛋撻", category: "點心", img: "./點心/蛋撻.jpg" },
+            { name: "小籠包", category: "點心", img: "./點心/小籠包.jpg" },
+            { name: "春卷", category: "點心", img: "./點心/春卷.jpg" },
+            { name: "煎堆", category: "點心", img: "./點心/煎堆.jpg" },
+
+            // 電器（./電器/）
+            { name: "風扇", category: "電器", img: "./電器/風扇.jpg" },
+            { name: "電視機", category: "電器", img: "./電器/電視機.jpg" },
+            { name: "洗衣機", category: "電器", img: "./電器/洗衣機.jpg" },
+            { name: "雪櫃", category: "電器", img: "./電器/雪櫃.jpg" },
+            { name: "電飯煲", category: "電器", img: "./電器/電飯煲.jpg" },
+            { name: "風筒", category: "電器", img: "./電器/風筒.jpg" },
+
+            // 動物（./動物/）
+            { name: "狗", category: "動物", img: "./動物/狗.jpg" },
+            { name: "貓", category: "動物", img: "./動物/貓.jpg" },
+            { name: "大象", category: "動物", img: "./動物/大象.jpg" },
+            { name: "兔子", category: "動物", img: "./動物/兔子.jpg" },
+            { name: "熊貓", category: "動物", img: "./動物/熊貓.jpg" },
+            { name: "馬", category: "動物", img: "./動物/馬.jpg" },
+
+            // 水果（./水果/）
+            { name: "蘋果", category: "水果", img: "./水果/蘋果.jpg" },
+            { name: "香蕉", category: "水果", img: "./水果/香蕉.jpg" },
+            { name: "橙", category: "水果", img: "./水果/橙.jpg" },
+            { name: "士多啤梨", category: "水果", img: "./水果/士多啤梨.jpg" },
+            { name: "西瓜", category: "水果", img: "./水果/西瓜.jpg" },
+            { name: "提子", category: "水果", img: "./水果/提子.jpg" }
+        ];
+
+        const ALL_CATEGORIES = ["點心", "電器", "動物", "水果"];
+        const TOTAL_QUESTIONS = 10;
+        const DROP_HOLD_MS = 500; // 保持握拳手勢把圖片移至正確類別框中 0.5 秒才算完成
+        const MENU_DWELL_MS = 850; // 首頁等級按鈕停留 0.85 秒揀選等級
 
         let currentLevel = 1;
         let activeCategories = [];
@@ -853,7 +815,7 @@
 
         // 拖曳座標與狀態變數
         let isDragging = false;
-        let isFingerGrabbing = false; // 是否正以「用手指向」抓起圖片移動中
+        let isFistGrabbing = false; // 是否正以「手握拳頭」抓住圖片移動中
         let startX = 0;
         let startY = 0;
         let currentX = 0;
@@ -865,9 +827,8 @@
         let webcamStream = null;
         let animationFrameId = null;
         let lastVideoTime = -1;
-        let lastHandDetectedTime = 0;
 
-        // 食指停留（Dwell）計時狀態
+        // 停留／握拳移入計時狀態
         let currentDwellTarget = null;
         let dwellStartTime = 0;
 
@@ -890,141 +851,6 @@
         const cameraStatusBadge = document.getElementById("camera-status-badge");
         const fingerCursor = document.getElementById("finger-cursor");
         const cursorRingProgress = document.getElementById("cursor-ring-progress");
-        const cursorGestureTag = document.getElementById("cursor-gesture-tag");
-        const folderStatusText = document.getElementById("folder-status-text");
-
-        // 自動嘗試從同目錄相對路徑 ./物件分類遊戲/ 載入圖片
-        async function tryAutoLoadRelativeFolder() {
-            const extensions = ["jpg", "png", "jpeg", "webp"];
-            const loadedCatImgs = {};
-            const loadedItems = [];
-
-            // 輔助函式：測試圖片網址是否有效可載入
-            function testImageUrl(url) {
-                return new Promise(resolve => {
-                    const img = new Image();
-                    img.onload = () => resolve(url);
-                    img.onerror = () => resolve(null);
-                    img.src = url;
-                });
-            }
-
-            // 1. 嘗試讀取 ./物件分類遊戲/類別框/ 內的類別圖片
-            for (const cat of ALL_CATEGORIES) {
-                for (const ext of extensions) {
-                    const path = `./物件分類遊戲/類別框/${encodeURIComponent(cat)}.${ext}`;
-                    const validUrl = await testImageUrl(path);
-                    if (validUrl) {
-                        loadedCatImgs[cat] = validUrl;
-                        break;
-                    }
-                }
-            }
-
-            // 2. 嘗試讀取 ./物件分類遊戲/{類別}/ 內的題目圖片（支援 1~10 編號檔名）
-            for (const cat of ALL_CATEGORIES) {
-                for (let idx = 1; idx <= 10; idx++) {
-                    for (const ext of extensions) {
-                        const path = `./物件分類遊戲/${encodeURIComponent(cat)}/${idx}.${ext}`;
-                        const validUrl = await testImageUrl(path);
-                        if (validUrl) {
-                            loadedItems.push({
-                                name: `${cat}圖片 ${idx}`,
-                                category: cat,
-                                img: validUrl
-                            });
-                            break;
-                        }
-                    }
-                }
-            }
-
-            if (Object.keys(loadedCatImgs).length > 0 || loadedItems.length > 0) {
-                Object.assign(customCategoryImages, loadedCatImgs);
-                if (loadedItems.length > 0) {
-                    customItemDatabase = loadedItems;
-                    isUsingCustomFolder = true;
-                }
-                updateFolderStatusBanner();
-            }
-        }
-
-        // 處理使用者透過「揀選『物件分類遊戲』圖片資料夾」匯入的本機檔案
-        function handleFolderSelect(event) {
-            const files = Array.from(event.target.files || []);
-            if (files.length === 0) return;
-
-            const newCatImgs = {};
-            const newItems = [];
-            const unassignedCatImgs = [];
-
-            files.forEach(file => {
-                if (!file.type.startsWith("image/")) return;
-
-                // 解析相對路徑資料夾層級，例如：物件分類遊戲/類別框/水果.jpg 或 物件分類遊戲/點心/蝦餃.jpg
-                const relPath = file.webkitRelativePath || file.name;
-                const parts = relPath.split("/").map(p => p.trim());
-                const fileNameWithoutExt = file.name.replace(/\.[^/.]+$/, "");
-                const objectUrl = URL.createObjectURL(file);
-
-                // 檢查是否位於「類別框」子資料夾內
-                if (parts.some(p => p === "類別框")) {
-                    const matchedCat = ALL_CATEGORIES.find(cat => fileNameWithoutExt.includes(cat));
-                    if (matchedCat) {
-                        newCatImgs[matchedCat] = objectUrl;
-                    } else {
-                        unassignedCatImgs.push(objectUrl);
-                    }
-                    return;
-                }
-
-                // 檢查是否位於「點心」、「電器」、「水果」或「動物」4個子資料夾內
-                const matchedFolderCat = ALL_CATEGORIES.find(cat => parts.includes(cat));
-                if (matchedFolderCat) {
-                    newItems.push({
-                        name: fileNameWithoutExt,
-                        category: matchedFolderCat,
-                        img: objectUrl
-                    });
-                }
-            });
-
-            // 若「類別框」資料夾內圖片檔名未寫明類別名稱，依序分配給尚未配對的類別
-            ALL_CATEGORIES.forEach(cat => {
-                if (!newCatImgs[cat] && unassignedCatImgs.length > 0) {
-                    newCatImgs[cat] = unassignedCatImgs.shift();
-                }
-            });
-
-            if (Object.keys(newCatImgs).length === 0 && newItems.length === 0) {
-                showFeedback("資料夾內搵唔到對應嘅子資料夾圖片，請確認資料夾名稱", "error", 2400);
-                return;
-            }
-
-            customCategoryImages = { ...customCategoryImages, ...newCatImgs };
-            if (newItems.length > 0) {
-                customItemDatabase = newItems;
-                isUsingCustomFolder = true;
-            }
-
-            updateFolderStatusBanner();
-            showFeedback("成功載入「物件分類遊戲」資料夾圖片！", "success", 1800);
-        }
-
-        // 更新首頁「物件分類遊戲」資料夾載入數量狀態提示
-        function updateFolderStatusBanner() {
-            const catBoxCount = Object.keys(customCategoryImages).length;
-            const counts = {
-                "水果": customItemDatabase.filter(i => i.category === "水果").length,
-                "動物": customItemDatabase.filter(i => i.category === "動物").length,
-                "電器": customItemDatabase.filter(i => i.category === "電器").length,
-                "點心": customItemDatabase.filter(i => i.category === "點心").length
-            };
-            folderStatusText.textContent = `已載入「物件分類遊戲」圖片：類別框 ${catBoxCount} 張｜水果 ${counts["水果"]} 張、動物 ${counts["動物"]} 張、電器 ${counts["電器"]} 張、點心 ${counts["點心"]} 張`;
-        }
-
-        // 頁面載入後自動檢查同層目錄是否已擺放「物件分類遊戲」資料夾
-        window.addEventListener("DOMContentLoaded", tryAutoLoadRelativeFolder);
 
         // 切換顯示畫面
         function showScreen(screenElement) {
@@ -1048,6 +874,7 @@
             currentLevel = level;
             currentQuestionIndex = 0;
             isProcessing = false;
+            isFistGrabbing = false;
             resetDwellState();
 
             const shuffledCats = shuffleArray(ALL_CATEGORIES);
@@ -1055,8 +882,16 @@
 
             if (level === 1) {
                 activeCategories = shuffledCats.slice(0, 2);
-                // 等級1：畫面兩旁
-            // 建立對應位置的類別放置區（包含「類別框」子資料夾圖片與類別文字）
+                positions = ["pos-left", "pos-right"];
+            } else if (level === 2) {
+                activeCategories = shuffledCats.slice(0, 3);
+                positions = ["pos-bottom-left", "pos-bottom-center", "pos-bottom-right"];
+            } else {
+                activeCategories = shuffledCats.slice(0, 4);
+                positions = ["pos-top-left", "pos-top-right", "pos-bottom-left", "pos-bottom-right"];
+            }
+
+            // 建立包含「類別框圖片」與類別名稱的類別放置區
             categoriesContainer.innerHTML = "";
             activeCategories.forEach((catName, index) => {
                 const zone = document.createElement("div");
@@ -1064,13 +899,13 @@
                 zone.dataset.category = catName;
                 zone.dataset.action = `category-${catName}`;
 
-                const catImgSrc = customCategoryImages[catName] || CATEGORY_IMAGES[catName];
+                const frameImgSrc = CATEGORY_FRAME_IMAGES[catName] || "";
                 zone.innerHTML = `
-                    <img class="category-zone-img" src="${catImgSrc}" alt="${catName}" onerror="this.style.display='none'">
-                    <span class="category-zone-label">${catName}</span>
+                    <img class="category-frame-img" src="${frameImgSrc}" alt="${catName}類別框" onerror="this.style.display='none'">
+                    <span>${catName}</span>
                     <div class="dwell-progress-bar"></div>
                 `;
-                // 直接點擊類別框亦可作答，確保無障礙操作
+
                 zone.addEventListener("click", () => {
                     if (!isProcessing) {
                         evaluateCategoryChoice(catName, zone);
@@ -1079,16 +914,8 @@
                 categoriesContainer.appendChild(zone);
             });
 
-            // 優先使用「物件分類遊戲」資料夾內的出題圖片，若某類別未有自訂圖片則由預設圖庫補足
-            const sourcePool = customItemDatabase.length > 0
-                ? [
-                    ...customItemDatabase,
-                    ...ITEM_DATABASE.filter(defItem => !customItemDatabase.some(cItem => cItem.category === defItem.category))
-                  ]
-                : ITEM_DATABASE;
-
             // 篩選目前啟用類別的題目並建立 10 題序列
-            const validItems = sourcePool.filter(item => activeCategories.includes(item.category));
+            const validItems = ITEM_DATABASE.filter(item => activeCategories.includes(item.category));
             questionQueue = [];
             while (questionQueue.length < TOTAL_QUESTIONS) {
                 const batch = shuffleArray(validItems);
@@ -1108,7 +935,7 @@
         // 載入當前題目圖片
         function loadQuestion() {
             isProcessing = false;
-            isFingerGrabbing = false;
+            isFistGrabbing = false;
             resetDwellState();
             resetCardPosition();
 
@@ -1122,21 +949,24 @@
             itemImage.src = currentItem.img;
             itemImage.alt = currentItem.name;
 
-            // 離線或圖片載入失敗時顯示清晰大字備用標籤
+            // 若本機找不到該張圖片，顯示清晰大字備用標籤，練習繼續進行
             itemImage.onerror = function() {
                 itemImage.style.display = "none";
-                const fallback = document.createElement("div");
-                fallback.className = "fallback-label";
-                fallback.textContent = currentItem.name;
-                draggableCard.appendChild(fallback);
+                const existing = draggableCard.querySelector(".fallback-label");
+                if (!existing) {
+                    const fallback = document.createElement("div");
+                    fallback.className = "fallback-label";
+                    fallback.textContent = currentItem.name;
+                    draggableCard.appendChild(fallback);
+                }
             };
         }
 
         // 將圖片卡片重設回畫面中央並解除抓取狀態
         function resetCardPosition() {
-            isFingerGrabbing = false;
+            isFistGrabbing = false;
             draggableCard.classList.remove("finger-grabbed", "finger-hover");
-            draggableCard.style.transition = "transform 0.3s ease";
+            draggableCard.style.transition = "transform 0.28s ease";
             draggableCard.style.transform = "translate(0px, 0px)";
             currentX = 0;
             currentY = 0;
@@ -1159,14 +989,15 @@
             }, duration);
         }
 
-        // 統一配對判定邏輯（供食指停留 1 秒、拖曳放開、或直接點擊共用）
+        // 統一配對判定邏輯
         function evaluateCategoryChoice(selectedCategory, targetZone) {
             if (isProcessing) return;
             const correctCategory = questionQueue[currentQuestionIndex].category;
 
             if (selectedCategory === correctCategory) {
-                // 配對成功：溫和高光與鼓勵文字
                 isProcessing = true;
+                isFistGrabbing = false;
+                draggableCard.classList.remove("finger-grabbed", "finger-hover");
                 resetDwellState();
                 if (targetZone) targetZone.classList.add("highlight");
                 showFeedback("好嘢！答對了！", "success", 1000);
@@ -1180,7 +1011,6 @@
                     }
                 }, 1100);
             } else {
-                // 配對錯誤：彈出「再試一次！」並將圖片歸位
                 isProcessing = true;
                 resetDwellState();
                 clearHighlights();
@@ -1193,7 +1023,7 @@
             }
         }
 
-        // 偵測卡片是否拖曳至某個類別區域內（放寬 35px 感應邊界方便長者操作）
+        // 偵測卡片是否拖曳至某個類別區域內
         function getCollidingZone() {
             const cardRect = draggableCard.getBoundingClientRect();
             const cardCenterX = cardRect.left + cardRect.width / 2;
@@ -1227,7 +1057,7 @@
             return bestZone;
         }
 
-        // 開始拖曳（支援滑鼠與觸控）
+        // 開始拖曳（滑鼠與觸控）
         function onDragStart(e) {
             if (isProcessing) return;
             isDragging = true;
@@ -1278,16 +1108,13 @@
                 return;
             }
 
-            const selectedCategory = targetZone.dataset.category;
-            evaluateCategoryChoice(selectedCategory, targetZone);
+            evaluateCategoryChoice(targetZone.dataset.category, targetZone);
         }
 
-        // 註冊滑鼠事件
         draggableCard.addEventListener("mousedown", onDragStart);
         window.addEventListener("mousemove", onDragMove);
         window.addEventListener("mouseup", onDragEnd);
 
-        // 註冊觸控事件
         draggableCard.addEventListener("touchstart", onDragStart, { passive: false });
         window.addEventListener("touchmove", onDragMove, { passive: false });
         window.addEventListener("touchend", onDragEnd);
@@ -1295,6 +1122,7 @@
         // 返回主選單
         function returnToMenu() {
             isDragging = false;
+            isFistGrabbing = false;
             isProcessing = false;
             resetDwellState();
             feedbackMsg.classList.remove("show");
@@ -1307,26 +1135,22 @@
         }
 
         // ==========================================
-        // 「用手指向」鏡頭控制與 MediaPipe 本地手部追蹤
+        // 「用手指向」鏡頭控制與 MediaPipe 本機手部追蹤
         // ==========================================
 
-        // 點擊「用手指向」或「關閉鏡頭」按鈕
         function handleCameraButtonClick() {
             if (isCameraActive) {
-                stopCameraMode("已關閉鏡頭，改用撳掣或拖曳操作");
+                stopCameraMode("已關閉鏡頭，仍可繼續用撳掣或拖曳練習");
             } else {
-                // 開啟前先顯示隱私與用途說明視窗
                 privacyModal.classList.add("active");
             }
         }
 
-        // 使用者選擇拒絕或不使用鏡頭
         function declineCamera() {
             privacyModal.classList.remove("active");
-            stopCameraMode("未有開啟鏡頭，你可以直接用撳掣或拖曳操作");
+            stopCameraMode("已拒絕開啟鏡頭，練習繼續！你可以直接撳掣或拖曳");
         }
 
-        // 更新所有鏡頭按鈕文字與外觀狀態
         function updateCameraButtonsUI() {
             if (isCameraActive) {
                 startCameraBtn.textContent = "關閉用手指向（使用中）";
@@ -1341,11 +1165,9 @@
             }
         }
 
-        // 初始化 MediaPipe HandLandmarker（完全於本地瀏覽器執行）
         async function initHandLandmarker() {
             if (handLandmarker) return handLandmarker;
 
-            // 等待模組載入完成
             let retries = 0;
             while (!window.MediaPipeVision && retries < 30) {
                 await new Promise(r => setTimeout(r, 150));
@@ -1375,17 +1197,16 @@
             return handLandmarker;
         }
 
-        // 同意並啟動鏡頭與手部追蹤
         async function confirmAndStartCamera() {
             privacyModal.classList.remove("active");
-            showFeedback("正在開啟鏡頭，請稍候...", "info", 1800);
+            showFeedback("正在開啟本機鏡頭，請稍候...", "info", 1800);
 
             try {
                 if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
                     throw new Error("此裝置或瀏覽器不支援鏡頭功能");
                 }
 
-                // 請求前置鏡頭影像（僅留在本機記憶體串流，絕不上載或儲存）
+                // 僅於本機記憶體串流處理，絕不上載或儲存影像
                 webcamStream = await navigator.mediaDevices.getUserMedia({
                     video: {
                         facingMode: "user",
@@ -1398,29 +1219,26 @@
                 webcamVideo.srcObject = webcamStream;
                 await webcamVideo.play();
 
-                // 載入本地手部追蹤模型
                 await initHandLandmarker();
 
                 isCameraActive = true;
-                lastHandDetectedTime = performance.now();
                 cameraPreviewWrapper.classList.add("active");
-                cameraStatusBadge.textContent = "請舉起食指";
+                cameraStatusBadge.textContent = "請將手放喺鏡頭前";
                 updateCameraButtonsUI();
 
-                showFeedback("鏡頭已開啟！請用食指指住目標約 1 秒", "success", 1800);
+                showFeedback("鏡頭已開啟！在圖片上手握拳抓住，保持握拳移入類別框 0.5 秒", "success", 2200);
                 startHandTrackingLoop();
 
             } catch (err) {
-                // 拒絕權限、沒有鏡頭或啟動失敗時，無縫退回標準按鈕／拖曳模式，練習絕不中斷
-                console.warn("鏡頭啟動未成功，自動退回標準模式：", err);
-                stopCameraMode("未有開啟鏡頭，已自動轉用觸控或滑鼠操作");
+                // 沒有鏡頭或權限失敗時，練習繼續進行，絕不中斷
+                console.warn("鏡頭未能開啟，繼續以一般操作進行練習：", err);
+                stopCameraMode("未有偵測到鏡頭，練習繼續！你可以直接撳掣或拖曳");
             }
         }
 
-        // 停止鏡頭並無縫退回標準按鈕模式
         function stopCameraMode(toastMessage) {
             isCameraActive = false;
-            if (isFingerGrabbing) {
+            if (isFistGrabbing) {
                 resetCardPosition();
             }
             if (animationFrameId) {
@@ -1433,16 +1251,15 @@
             }
             webcamVideo.srcObject = null;
             cameraPreviewWrapper.classList.remove("active");
-            fingerCursor.classList.remove("visible");
+            fingerCursor.classList.remove("visible", "fist");
             resetDwellState();
             updateCameraButtonsUI();
 
             if (toastMessage) {
-                showFeedback(toastMessage, "info", 2000);
+                showFeedback(toastMessage, "info", 2200);
             }
         }
 
-        // 重設食指停留進度條與高光狀態
         function resetDwellState() {
             if (currentDwellTarget) {
                 currentDwellTarget.classList.remove("finger-hover");
@@ -1454,7 +1271,29 @@
             cursorRingProgress.style.strokeDashoffset = "176";
         }
 
-        // 持續偵測食指指尖位置並處理停留 1 秒選取
+        // 判斷是否為「握拳」手勢（四隻手指指尖向手掌／手腕收合）
+        function isHandFist(landmarks) {
+            const wrist = landmarks[0];
+            const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+
+            const fingerPairs = [
+                { tip: landmarks[8], pip: landmarks[6] },   // 食指
+                { tip: landmarks[12], pip: landmarks[10] }, // 中指
+                { tip: landmarks[16], pip: landmarks[14] }, // 無名指
+                { tip: landmarks[20], pip: landmarks[18] }  // 尾指
+            ];
+
+            let curledCount = 0;
+            for (const f of fingerPairs) {
+                if (dist(f.tip, wrist) < dist(f.pip, wrist) * 1.04) {
+                    curledCount++;
+                }
+            }
+
+            // 至少 3 隻手指收合即視為握拳，對長者手勢更具包容度
+            return curledCount >= 3;
+        }
+
         function startHandTrackingLoop() {
             function detectFrame() {
                 if (!isCameraActive) return;
@@ -1466,46 +1305,30 @@
                     const results = handLandmarker.detectForVideo(webcamVideo, now);
 
                     if (results.landmarks && results.landmarks.length > 0) {
-                        // 成功偵測到手部關鍵點
-                        lastHandDetectedTime = now;
-                        const landmarks = results.landmarks[0];
+                        const lm = results.landmarks[0];
+                        const fist = isHandFist(lm);
 
-                        // 判斷是否緊握拳頭（比較四隻手指指尖與近端指節至手腕 Landmark 0 的距離）
-                        const isFist = detectClosedFist(landmarks);
+                        // 握拳時以手掌中心（手腕 0 與中指根部 9 中點）作拖曳點，張開時以食指指尖（8）作指向點
+                        const anchor = fist
+                            ? { x: (lm[0].x + lm[9].x) / 2, y: (lm[0].y + lm[9].y) / 2 }
+                            : lm[8];
 
-                        // 更新手勢文字提示
-                        if (isFist) {
-                            cursorGestureTag.textContent = "緊握拳頭";
-                            cursorGestureTag.classList.add("fist-active");
-                        } else {
-                            cursorGestureTag.textContent = "手掌張開";
-                            cursorGestureTag.classList.remove("fist-active");
-                        }
-
-                        // 取得手掌中心與食指指尖的綜合穩定位移點（握拳時用中指掌指關節 Landmark 9 更穩定，張開時用食指指尖 Landmark 8）
-                        const pointerLandmark = isFist ? landmarks[9] : landmarks[8];
-                        // 水平鏡像翻轉 X 座標，讓長者往左移動時游標往左移
-                        const screenX = (1 - pointerLandmark.x) * window.innerWidth;
-                        const screenY = pointerLandmark.y * window.innerHeight;
+                        const screenX = (1 - anchor.x) * window.innerWidth;
+                        const screenY = anchor.y * window.innerHeight;
 
                         fingerCursor.style.left = `${screenX}px`;
                         fingerCursor.style.top = `${screenY}px`;
                         fingerCursor.classList.add("visible");
+                        fingerCursor.classList.toggle("fist", fist);
 
-                        handleFingerPointing(screenX, screenY, now, isFist);
+                        handleHandInteraction(screenX, screenY, fist, now);
                     } else {
-                        // 暫時未偵測到手部
-                        fingerCursor.classList.remove("visible");
-                        cameraStatusBadge.textContent = "請將手放喺鏡頭前";
+                        // 暫時認不到手部時，練習繼續進行，不會停頓或退出
+                        fingerCursor.classList.remove("visible", "fist");
+                        cameraStatusBadge.textContent = "練習中（可放手或撳掣）";
                         resetDwellState();
-                        if (isFingerGrabbing) {
+                        if (isFistGrabbing) {
                             resetCardPosition();
-                        }
-
-                        // 若超過 12 秒完全認不到手，自動溫和退回按鈕操作模式，確保練習不被卡住
-                        if (now - lastHandDetectedTime > NO_HAND_TIMEOUT_MS) {
-                            stopCameraMode("暫時認唔到手部，已自動轉用撳掣或拖曳操作");
-                            return;
                         }
                     }
                 }
@@ -1516,39 +1339,7 @@
             animationFrameId = requestAnimationFrame(detectFrame);
         }
 
-        // 偵測手部是否處於「緊握拳頭」狀態
-        function detectClosedFist(landmarks) {
-            const wrist = landmarks[0];
-            // 四隻手指的 [指尖索引, 近端指節 PIP 索引]：食指(8,6)、中指(12,10)、無名指(16,14)、尾指(20,18)
-            const fingerPairs = [
-                [8, 6],
-                [12, 10],
-                [16, 14],
-                [20, 18]
-            ];
-
-            let curledFingers = 0;
-            fingerPairs.forEach(([tipIdx, pipIdx]) => {
-                const tip = landmarks[tipIdx];
-                const pip = landmarks[pipIdx];
-                const tipToWrist = Math.hypot(tip.x - wrist.x, tip.y - wrist.y);
-                const pipToWrist = Math.hypot(pip.x - wrist.x, pip.y - wrist.y);
-
-                // 當指尖到手腕距離小於或接近近端指節到手腕距離，代表手指已向掌心捲曲
-                if (tipToWrist < pipToWrist * 1.08) {
-                    curledFingers++;
-                }
-            });
-
-            // 至少 3 隻手指捲曲即判定為緊握拳頭（對關節較僵硬的長者更友善）
-            return curledFingers >= 3;
-        }
-
-        // 判斷手部動作：
-        // 1. 首頁：手部停留在等級按鈕上 1 秒進入遊戲
-        // 2. 遊戲中階段一：在圖片上「緊握拳頭 0.5 秒」才算成功抓起圖案
-        // 3. 遊戲中階段二：抓起後移動圖片到「類別框」內「停留 0.5 秒」才算完成題目
-        function handleFingerPointing(x, y, now, isFist) {
+        function handleHandInteraction(x, y, fist, now) {
             if (isProcessing) {
                 resetDwellState();
                 return;
@@ -1557,9 +1348,9 @@
             const activeScreen = document.querySelector(".screen.active");
             if (!activeScreen) return;
 
-            // 【情境 A：在首頁選擇等級】
+            // 情境 A：首頁選擇等級（停留或握拳確認）
             if (activeScreen === startScreen) {
-                cameraStatusBadge.textContent = "請指住等級按鈕 1 秒";
+                cameraStatusBadge.textContent = "指住等級按鈕揀選";
                 const targets = startScreen.querySelectorAll(".dwell-target");
                 let hoveredTarget = null;
                 const hitMargin = 20;
@@ -1603,12 +1394,12 @@
                 return;
             }
 
-            // 【情境 B：在遊戲畫面中】
+            // 情境 B：遊戲畫面中
             if (activeScreen === gameScreen) {
-                // 階段一：尚未抓起圖片 -> 必須在圖片上「緊握拳頭 0.5 秒」才算成功抓起圖案
-                if (!isFingerGrabbing) {
+                // 階段 1：尚未抓起圖片 -> 在圖片上方握拳即抓住圖片
+                if (!isFistGrabbing) {
                     const cardRect = draggableCard.getBoundingClientRect();
-                    const cardMargin = 30;
+                    const cardMargin = 35;
                     const isOverCard = (
                         x >= cardRect.left - cardMargin &&
                         x <= cardRect.right + cardMargin &&
@@ -1616,49 +1407,33 @@
                         y <= cardRect.bottom + cardMargin
                     );
 
-                    if (!isOverCard) {
-                        cameraStatusBadge.textContent = "請將手移到中央圖片上";
-                        resetDwellState();
-                        return;
-                    }
-
-                    if (!isFist) {
-                        cameraStatusBadge.textContent = "請緊握拳頭 0.5 秒抓起圖片";
-                        resetDwellState();
+                    if (isOverCard) {
                         draggableCard.classList.add("finger-hover");
-                        return;
-                    }
-
-                    // 已在圖片上方且正在緊握拳頭，開始累計 0.5 秒抓起進度
-                    cameraStatusBadge.textContent = "緊握拳頭中，請保持 0.5 秒...";
-                    if (currentDwellTarget !== draggableCard) {
-                        resetDwellState();
-                        currentDwellTarget = draggableCard;
-                        dwellStartTime = now;
-                        draggableCard.classList.add("finger-hover");
-                    }
-
-                    const elapsed = now - dwellStartTime;
-                    const progress = Math.min(elapsed / GRAB_DWELL_MS, 1);
-
-                    const bar = draggableCard.querySelector(".dwell-progress-bar");
-                    if (bar) bar.style.width = `${progress * 100}%`;
-                    cursorRingProgress.style.strokeDashoffset = `${176 * (1 - progress)}`;
-
-                    // 緊握拳頭滿 0.5 秒：成功抓起圖案
-                    if (progress >= 1) {
-                        resetDwellState();
-                        isFingerGrabbing = true;
-                        draggableCard.classList.add("finger-grabbed");
-                        draggableCard.style.transition = "transform 0.06s linear";
-                        cameraStatusBadge.textContent = "已抓起圖案！請移去類別框";
+                        cameraStatusBadge.textContent = "請握拳抓住圖片";
+                        if (fist) {
+                            isFistGrabbing = true;
+                            draggableCard.classList.remove("finger-hover");
+                            draggableCard.classList.add("finger-grabbed");
+                            draggableCard.style.transition = "transform 0.05s linear";
+                            cameraStatusBadge.textContent = "保持握拳移去類別框";
+                        }
+                    } else {
+                        draggableCard.classList.remove("finger-hover");
+                        cameraStatusBadge.textContent = "請將手移到圖片上握拳";
                     }
                     return;
                 }
 
-                // 階段二：已抓起圖案 -> 移動圖片到「類別框」內「停留 0.5 秒」才算完成題目
-                if (isFingerGrabbing) {
-                    cameraStatusBadge.textContent = "請將圖片移去類別框停留 0.5 秒";
+                // 階段 2：已抓起圖片 -> 必須保持握拳手勢移動至正確類別框中 0.5 秒才算完成
+                if (isFistGrabbing) {
+                    if (!fist) {
+                        // 鬆開拳頭：放開圖片並返回中央，方便長者重新握拳抓取
+                        resetDwellState();
+                        resetCardPosition();
+                        cameraStatusBadge.textContent = "已鬆開，請再握拳抓圖片";
+                        return;
+                    }
+
                     const containerRect = cardContainer.getBoundingClientRect();
                     const originCenterX = containerRect.left + containerRect.width / 2;
                     const originCenterY = containerRect.top + containerRect.height / 2;
@@ -1667,29 +1442,22 @@
                     currentY = y - originCenterY;
                     draggableCard.style.transform = `translate(${currentX}px, ${currentY}px) scale(1.06)`;
 
-                    // 檢查手部與抓著的圖片是否進入某個「類別框」內
-                    const zones = gameScreen.querySelectorAll(".category-zone");
-                    let hoveredZone = null;
-                    const zoneMargin = 35;
-
-                    zones.forEach(zone => {
-                        const zRect = zone.getBoundingClientRect();
-                        if (
-                            x >= zRect.left - zoneMargin &&
-                            x <= zRect.right + zoneMargin &&
-                            y >= zRect.top - zoneMargin &&
-                            y <= zRect.bottom + zoneMargin
-                        ) {
-                            hoveredZone = zone;
-                        }
-                    });
-
+                    const hoveredZone = getCollidingZone();
                     if (!hoveredZone) {
                         resetDwellState();
+                        cameraStatusBadge.textContent = "保持握拳移去類別框";
                         return;
                     }
 
-                    cameraStatusBadge.textContent = "停留 0.5 秒完成分類...";
+                    // 只有移入「正確」的類別框且保持握拳滿 0.5 秒才算成功
+                    const correctCategory = questionQueue[currentQuestionIndex].category;
+                    if (hoveredZone.dataset.category !== correctCategory) {
+                        resetDwellState();
+                        cameraStatusBadge.textContent = "唔係呢個類別，再搵搵";
+                        return;
+                    }
+
+                    cameraStatusBadge.textContent = "保持握拳 0.5 秒...";
                     if (currentDwellTarget !== hoveredZone) {
                         resetDwellState();
                         currentDwellTarget = hoveredZone;
@@ -1698,18 +1466,17 @@
                     }
 
                     const elapsed = now - dwellStartTime;
-                    const progress = Math.min(elapsed / DROP_DWELL_MS, 1);
+                    const progress = Math.min(elapsed / DROP_HOLD_MS, 1);
 
                     const bar = hoveredZone.querySelector(".dwell-progress-bar");
                     if (bar) bar.style.width = `${progress * 100}%`;
                     cursorRingProgress.style.strokeDashoffset = `${176 * (1 - progress)}`;
 
-                    // 在類別框內停留滿 0.5 秒：完成題目並判定是否配對成功
                     if (progress >= 1) {
                         const selectedCat = hoveredZone.dataset.category;
                         const targetRef = hoveredZone;
                         resetDwellState();
-                        isFingerGrabbing = false;
+                        isFistGrabbing = false;
                         draggableCard.classList.remove("finger-grabbed");
                         evaluateCategoryChoice(selectedCat, targetRef);
                     }
